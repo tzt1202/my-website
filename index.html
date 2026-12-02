@@ -521,6 +521,8 @@ body.nav-open .menu-btn span:nth-child(2){top:19.5px;transform:rotate(-45deg)}
   transition-delay:var(--d,0s);
 }
 .js .reveal.in{opacity:1;transform:none}
+/* 动画机制失效时的兜底：宁可不要动画，也不能白屏 */
+.no-anim .reveal{opacity:1 !important;transform:none !important;transition:none !important}
 
 /* ------------------- 响应式 ------------------- */
 @media (max-width:1024px){
@@ -863,6 +865,14 @@ body.nav-open .menu-btn span:nth-child(2){top:19.5px;transform:rotate(-45deg)}
   // 标记 JS 可用：样式表里靠 .js 前缀控制入场动画的初始隐藏
   document.documentElement.classList.add('js');
 
+  // 兜底：若 2.5 秒后仍没有任何元素完成入场（说明动画机制失效），
+  // 直接取消动画，绝不能把内容留在隐藏状态
+  window.setTimeout(function () {
+    if (document.querySelector('.reveal') && !document.querySelector('.reveal.in')) {
+      document.documentElement.classList.add('no-anim');
+    }
+  }, 2500);
+
   var nav = document.getElementById('nav');
   var menuBtn = document.getElementById('menuBtn');
   var navLinks = document.getElementById('navLinks');
@@ -903,21 +913,43 @@ body.nav-open .menu-btn span:nth-child(2){top:19.5px;transform:rotate(-45deg)}
   });
 
   /* ---------- 2. 入场动画 ---------- */
-  var revealEls = document.querySelectorAll('.reveal');
+  /* 用 getBoundingClientRect 判定，不依赖 IntersectionObserver：
+     某些环境（无头渲染、旧内核、被策略拦截）下 IO 回调可能不触发，
+     会导致内容永远停在 opacity:0 —— 宁可少一层动画，也不能白屏。 */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  var checkTick = false;
 
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    Array.prototype.forEach.call(revealEls, function (el) { el.classList.add('in'); });
+  function revealPass() {
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    for (var i = 0; i < revealEls.length; i++) {
+      var el = revealEls[i];
+      if (el.classList.contains('in')) continue;
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.94 && r.bottom > 0) {
+        el.classList.add('in');
+      }
+    }
+  }
+
+  function onRevealScroll() {
+    if (checkTick) return;
+    checkTick = true;
+    window.requestAnimationFrame(function () {
+      revealPass();
+      checkTick = false;
+    });
+  }
+
+  if (reduceMotion) {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
   } else {
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-
-    Array.prototype.forEach.call(revealEls, function (el) { revealObserver.observe(el); });
+    // 首屏立刻判一次，不等滚动
+    revealPass();
+    window.addEventListener('scroll', onRevealScroll, { passive: true });
+    window.addEventListener('resize', onRevealScroll);
+    window.addEventListener('load', revealPass);
+    // 兜底：2.5 秒后仍在视口内的元素强制显示
+    window.setTimeout(revealPass, 2500);
   }
 
   /* ---------- 3. 当前区块高亮 ---------- */
