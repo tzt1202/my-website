@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<!--
+  ============================================================
+  已填写：姓名 TANGZUTENG / 邮箱 ttzzttt5@gmail.com / 缩写 TZ
+  还想改的地方：
+  1. 首屏副标题那句自我介绍（.lede）→ 换成你自己的话
+  2. 数据条里的 8 年 / 40+ / 12 → 换成真实数字
+  3. 作品区 4 个项目的标题、年份、描述 → 换成你的真实项目
+  4. 经历区 3 段履历 → 换成你的真实经历
+  5. 文末 4 个社交链接的 href="#" → 换成你的主页地址
+  ============================================================
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TANGZUTENG — 个人作品集</title>
+<meta name="description" content="TANGZUTENG 的个人作品集：产品设计、前端开发与品牌视觉。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23111318'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='700' fill='%23E2542C' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ============ 导航 ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">T</span>
+      <span class="brand-text">TANGZUTENG</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">关于</a>
+      <a href="#work">作品</a>
+      <a href="#skills">能力</a>
+      <a href="#path">经历</a>
+      <a href="#contact" class="nav-cta">联系我</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn" aria-label="菜单" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ 主视觉 ============ -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">个人作品集 · 2026</p>
+        <h1 class="reveal" style="--d:.06s">
+          你好，我是<br><span class="hl">TANGZUTENG</span>
+        </h1>
+        <p class="lede reveal" style="--d:.12s">
+          一名专注于<strong>产品设计</strong>与<strong>前端开发</strong>的创作者。
+          喜欢把复杂的问题拆成简单的界面，也喜欢把一个想法在四十八小时内做成能点开的东西。
+        </p>
+        <div class="hero-actions reveal" style="--d:.18s">
+          <a href="#work" class="btn btn-solid">看看我的作品</a>
+          <a href="#contact" class="btn btn-ghost">与我聊聊 →</a>
+        </div>
+        <dl class="stats reveal" style="--d:.24s">
+          <div><dt>8 年</dt><dd>行业经验</dd></div>
+          <div><dt>40+</dt><dd>交付项目</dd></div>
+          <div><dt>12</dt><dd>长期合作客户</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-visual reveal" style="--d:.2s" aria-hidden="true">
+        <div class="portrait">
+          <svg viewBox="0 0 320 380" class="portrait-art">
+            <defs>
+              <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#F3EDE4"/>
+                <stop offset="1" stop-color="#E7DFD2"/>
+              </linearGradient>
+              <linearGradient id="pg2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#E2542C"/>
+                <stop offset="1" stop-color="#C13E1B"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="380" rx="18" fill="url(#pg)"/>
+            <circle cx="160" cy="150" r="62" fill="url(#pg2)" opacity=".92"/>
+            <path d="M52 380c0-62 48-112 108-112s108 50 108 112z" fill="#111318" opacity=".9"/>
+            <g stroke="#111318" stroke-opacity=".12" stroke-width="1">
+              <path d="M0 60h320M0 300h320M40 0v380M280 0v380"/>
+            </g>
+            <text x="160" y="168" text-anchor="middle" font-size="46" font-weight="700"
+                  font-family="Georgia, serif" fill="#FBFAF7">TZ</text>
+          </svg>
+          <span class="badge badge-1">可用时间 · 周一至周五</span>
+          <span class="badge badge-2">远程合作中</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 滚动关键词 ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>产品设计</span><i>·</i><span>前端开发</span><i>·</i><span>交互原型</span><i>·</i>
+      <span>品牌视觉</span><i>·</i><span>数据可视化</span><i>·</i><span>用户研究</span><i>·</i>
+      <span>产品设计</span><i>·</i><span>前端开发</span><i>·</i><span>交互原型</span><i>·</i>
+      <span>品牌视觉</span><i>·</i><span>数据可视化</span><i>·</i><span>用户研究</span><i>·</i>
+    </div>
+  </div>
+
+  <!-- ============ 关于 ============ -->
+  <section class="section" id="about">
+    <div class="wrap two-col">
+      <div class="col-head reveal">
+        <p class="sec-no">01</p>
+        <h2>关于我</h2>
+      </div>
+      <div class="col-body">
+        <p class="lead reveal">
+          我做设计的方式比较笨：先把问题写清楚，再动手画。八年里换过三个身份——视觉设计师、产品设计师、独立开发者，
+          每一次跨界都是因为想把事情做完整一点。
+        </p>
+        <p class="reveal" style="--d:.06s">
+          现在的日常是：上午和客户对齐目标与边界，下午写界面和代码，晚上整理第二天的验证清单。
+          我更喜欢三周能上线的东西，而不是三个月还在讨论的东西。
+        </p>
+        <ul class="chips reveal" style="--d:.1s">
+          <li>独立承接项目</li>
+          <li>接受长期陪跑</li>
+          <li>远程协作</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 作品 ============ -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-no">02</p>
+          <h2>精选作品</h2>
+        </div>
+        <p class="sec-note">四个能说明问题的项目，从设计到上线。</p>
+      </div>
+
+      <div class="works">
+        <article class="work reveal">
+          <a class="work-link" href="#work">
+            <div class="work-cover art-1"><span class="work-year">2025</span></div>
+            <div class="work-meta">
+              <h3>「潮汐」读书笔记 App</h3>
+              <p>产品设计 / 前端实现</p>
+            </div>
+            <span class="work-arrow">↗</span>
+          </a>
+        </article>
+
+        <article class="work reveal" style="--d:.06s">
+          <a class="work-link" href="#work">
+            <div class="work-cover art-2"><span class="work-year">2024</span></div>
+            <div class="work-meta">
+              <h3>云栖民宿 · 品牌重塑</h3>
+              <p>品牌视觉 / 官网</p>
+            </div>
+            <span class="work-arrow">↗</span>
+          </a>
+        </article>
+
+        <article class="work reveal" style="--d:.12s">
+          <a class="work-link" href="#work">
+            <div class="work-cover art-3"><span class="work-year">2024</span></div>
+            <div class="work-meta">
+              <h3>「格物」数据看板</h3>
+              <p>数据可视化 / 设计系统</p>
+            </div>
+            <span class="work-arrow">↗</span>
+          </a>
+        </article>
+
+        <article class="work reveal" style="--d:.18s">
+          <a class="work-link" href="#work">
+            <div class="work-cover art-4"><span class="work-year">2023</span></div>
+            <div class="work-meta">
+              <h3>独立杂志《偏航》线上版</h3>
+              <p>网页开发 / 编辑设计</p>
+            </div>
+            <span class="work-arrow">↗</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 能力 ============ -->
+  <section class="section section-alt" id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-no">03</p>
+          <h2>我能做什么</h2>
+        </div>
+        <p class="sec-note">从纸上的结构，到线上的那段代码。</p>
+      </div>
+
+      <div class="cards">
+        <div class="card reveal">
+          <span class="card-i">01</span>
+          <h3>产品设计</h3>
+          <p>需求梳理、信息架构、交互原型、可用性走查。把模糊的一句话，变成能交付的流程图与界面。</p>
+          <ul><li>Figma 原型</li><li>设计系统</li><li>用户访谈</li></ul>
+        </div>
+        <div class="card reveal" style="--d:.06s">
+          <span class="card-i">02</span>
+          <h3>前端实现</h3>
+          <p>把设计稿写成能在真机上流畅运行的页面。注重可访问性、性能与可维护的组件拆分。</p>
+          <ul><li>HTML / CSS / JS</li><li>React · Vue</li><li>响应式与动效</li></ul>
+        </div>
+        <div class="card reveal" style="--d:.12s">
+          <span class="card-i">03</span>
+          <h3>品牌与视觉</h3>
+          <p>标志、字体、配色与版式规范。让一个品牌在不同尺寸的屏幕上，看起来还是同一个品牌。</p>
+          <ul><li>品牌规范</li><li>版式设计</li><li>视觉资产</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 经历 ============ -->
+  <section class="section" id="path">
+    <div class="wrap two-col">
+      <div class="col-head reveal">
+        <p class="sec-no">04</p>
+        <h2>经历</h2>
+      </div>
+      <div class="col-body">
+        <ol class="timeline">
+          <li class="reveal">
+            <span class="tl-time">2022 — 至今</span>
+            <h3>独立开发者 / 自由设计顾问</h3>
+            <p>独立承接产品设计与前端开发项目，服务教育与生活方式领域的团队。</p>
+          </li>
+          <li class="reveal" style="--d:.06s">
+            <span class="tl-time">2019 — 2022</span>
+            <h3>某科技公司 · 高级产品设计师</h3>
+            <p>负责核心工作台的设计与重构，主导设计系统落地，覆盖六条业务线。</p>
+          </li>
+          <li class="reveal" style="--d:.12s">
+            <span class="tl-time">2016 — 2019</span>
+            <h3>某设计工作室 · 视觉设计师</h3>
+            <p>品牌视觉与出版物设计，服务文化、餐饮与在地商业客户。</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 联系 ============ -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner">
+      <p class="eyebrow light reveal">05 · 联系</p>
+      <h2 class="reveal" style="--d:.06s">有项目想聊聊？</h2>
+      <p class="contact-lede reveal" style="--d:.1s">
+        把你的想法、时间和预算范围发给我，我会在两个工作日内回复，并给出一份可执行的建议。
+      </p>
+      <a class="mail reveal" style="--d:.14s" href="mailto:ttzzttt5@gmail.com">ttzzttt5@gmail.com</a>
+      <div class="contact-links reveal" style="--d:.18s">
+        <a href="#" target="_blank" rel="noopener">GitHub</a>
+        <a href="#" target="_blank" rel="noopener">即刻</a>
+        <a href="#" target="_blank" rel="noopener">小红书</a>
+        <a href="#" target="_blank" rel="noopener">微信</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p>© 2026 TANGZUTENG · 保留所有权利</p>
+    <p>用 HTML / CSS / JS 手写，托管于 GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
